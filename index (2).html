@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Henry Charles Investment Management</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><a class="brand" href="#">HENRY CHARLES <span>INVESTMENT MANAGEMENT</span></a><nav><a href="#services">Services</a><a href="#about">About</a><button id="openAuth" class="navbtn">Client Login</button></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">DISCIPLINED • INFORMED • CLIENT-FOCUSED</div><h1>Build your financial future with clarity.</h1><p>Explore investment information and manage your client account through a secure, email-verified portal.</p><button class="primary" id="heroSignup">Create a client account</button><small>Investment information only. No returns are guaranteed.</small></section>
+<section id="services" class="cards"><article><h3>Portfolio guidance</h3><p>Understand investment options, risk and diversification.</p></article><article><h3>Client access</h3><p>Secure sign-in and account access with email verification codes.</p></article><article><h3>Clear reporting</h3><p>Review account activity and statements when available.</p></article></section>
+<section id="about" class="about"><h2>About Henry Charles</h2><p>Henry Charles Investment Management provides an information point for prospective and existing clients. Company valuation and regulatory credentials are not published here unless independently verified.</p><div class="notice">Before accepting funds or offering regulated investment services, confirm the company’s registration, authorisations, disclosures and applicable legal requirements.</div></section>
+<section id="auth" class="auth hidden">
+<div class="authbox"><button class="close" id="closeAuth" aria-label="Close">×</button>
+<div id="authForms">
+<div class="tabs"><button class="tab active" data-tab="signup">Create account</button><button class="tab" data-tab="login">Sign in</button></div>
+<form id="signupForm"><h2>Create your account</h2><label>Full name<input id="fullName" required autocomplete="name"></label><label>Email address<input id="signupEmail" type="email" required autocomplete="email"></label><label>Password<input id="signupPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="primary full">Send confirmation code</button></form>
+<form id="loginForm" class="hidden"><h2>Sign in</h2><label>Email address<input id="loginEmail" type="email" required autocomplete="email"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label><button class="primary full">Sign in</button><button type="button" id="forgot" class="textbtn">Forgot password?</button></form>
+<form id="otpForm" class="hidden"><h2>Check your email</h2><p>Enter the 6-digit confirmation code sent to your email address.</p><label>Confirmation code<input id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="primary full">Verify email</button><button type="button" id="resend" class="textbtn">Send a new code</button></form>
+<div id="status" role="status"></div></div>
+<div id="dashboard" class="hidden"><h2>Client dashboard</h2><p id="welcome"></p><div class="dashcard"><span>Account balance</span><strong>Not available</strong><small>Your verified account has no balance data connected yet.</small></div><div class="dashcard"><span>Investment activity</span><strong>Not available</strong><small>Transactions will appear here after a verified ledger is configured.</small></div><button id="logout" class="secondary">Sign out</button></div>
+</div></section>
+</main><footer>© <span id="year"></span> Henry Charles Investment Management. All rights reserved. <span>Investments involve risk, including possible loss of capital.</span></footer>
+<script src="app.js"></script>
+</body></html>
